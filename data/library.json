@@ -112,7 +112,9 @@
       "hidden": false,
       "image": "assets/topics/thesis.jpg",
       "description": "ליווי תלמידים בכתיבת עבודת הגמר.",
-      "toolOrder": []
+      "toolOrder": [
+        "tool-sufp2s"
+      ]
     },
     {
       "id": "pulmonology",
@@ -975,6 +977,24 @@
         {
           "label": "הכלי כולו לתלמיד.",
           "url": "https://urony.github.io/Nephrology_all/s/index.html"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-sufp2s",
+      "title": "כלי לבניית עצי משפחה",
+      "description": "כלי נוח שמאפשר לבנות את עץ המשפחה לעבודת הגמר, להעתיק כתמונה ולהוסיף חיש קל לעבודה עצמה",
+      "developer": "ד\"ר רותי טאוורס",
+      "updated": "2026-11-26",
+      "hidden": false,
+      "topicIds": [
+        "thesis"
+      ],
+      "links": [
+        {
+          "label": "פתיחת הכלי",
+          "url": "https://ruthytowers-hash.github.io/family-health-tree/"
         }
       ],
       "documents": []
