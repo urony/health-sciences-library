@@ -33,10 +33,10 @@
         "tool-2n0vnw",
         "tool-6x7hid",
         "tool-d5r6ex",
+        "tool-0dvdez",
         "tool-5124m2",
         "tool-4q4fgo",
-        "tool-1caiw1",
-        "tool-0dvdez"
+        "tool-1caiw1"
       ]
     },
     {
@@ -1066,7 +1066,7 @@
       "description": "משחק  לתרגול כתיבה וזיהוי של מרכיבי הלב בעברית ואנגלית (חללים, כלי דם ומסתמים). הרמת קושי עולה בהתאם לרצף התשובות הנכונות ויורדת כשטועים  מאוד מומלץ לתרגול של החלק בבגרות של מילוי טבלה.",
       "developer": "אור יסקוביץ",
       "updated": "2026-12-01",
-      "curriculum": "mostly",
+      "curriculum": "core",
       "hidden": false,
       "topicIds": [
         "cardiology"
