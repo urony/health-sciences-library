@@ -34,7 +34,8 @@
         "tool-6x7hid",
         "tool-d5r6ex",
         "tool-4q4fgo",
-        "tool-1caiw1"
+        "tool-1caiw1",
+        "tool-5124m2"
       ]
     },
     {
@@ -995,6 +996,24 @@
         {
           "label": "פתיחת הכלי",
           "url": "https://ruthytowers-hash.github.io/family-health-tree/"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-5124m2",
+      "title": "סימולציית אק\"ג",
+      "description": "סימולטור אק\"ג אינטראקטיבי בעברית המאפשר להשוות בזמן אמת בין קצב סינוס תקין, עליית מקטע ST (אוטם חריף) וצניחת מקטע ST (איסכמיה), כולל שכבת ייחוס, מדידת מ\"מ מנקודת ה-J ושינוי דופק ותצוגה.",
+      "developer": "גמילה אבו בדר",
+      "updated": "2026-12-01",
+      "hidden": false,
+      "topicIds": [
+        "cardiology"
+      ],
+      "links": [
+        {
+          "label": "פתיחת הכלי",
+          "url": "https://drive.google.com/file/d/1ibWuUkOPH1nvSQOcBHwVo7e6o9eNpdmF/view?usp=sharing"
         }
       ],
       "documents": []
