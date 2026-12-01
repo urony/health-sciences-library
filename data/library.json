@@ -35,7 +35,8 @@
         "tool-d5r6ex",
         "tool-5124m2",
         "tool-4q4fgo",
-        "tool-1caiw1"
+        "tool-1caiw1",
+        "tool-0dvdez"
       ]
     },
     {
@@ -1055,6 +1056,25 @@
         {
           "label": "פתיחת הכלי",
           "url": "https://sites.google.com/view/ekg-sumulation-jamila/%D7%90%D7%A7%D7%93-%D7%A1%D7%99%D7%9E%D7%95%D7%9C%D7%A6%D7%99%D7%94-%D7%9E%D7%91%D7%93%D7%99%D7%A8%D7%94"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-0dvdez",
+      "title": "בונים לב",
+      "description": "משחק  לתרגול כתיבה וזיהוי של מרכיבי הלב בעברית ואנגלית (חללים, כלי דם ומסתמים). הרמת קושי עולה בהתאם לרצף התשובות הנכונות ויורדת כשטועים  מאוד מומלץ לתרגול של החלק בבגרות של מילוי טבלה.",
+      "developer": "אור יסקוביץ",
+      "updated": "2026-12-01",
+      "curriculum": "mostly",
+      "hidden": false,
+      "topicIds": [
+        "cardiology"
+      ],
+      "links": [
+        {
+          "label": "פתיחת הכלי",
+          "url": "https://heart-complete-quest.lovable.app/"
         }
       ],
       "documents": []
