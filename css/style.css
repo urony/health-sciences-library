@@ -149,15 +149,27 @@ body.is-home .header-search { display: none; }
 .btn-danger { background: #fff; border-color: #f0b4ae; color: var(--danger); }
 
 /* התאמה לתוכנית הלימודים: צבע + סמל + טקסט, כדי לא להסתמך על צבע בלבד */
-.curr-core { --curr: #0284c7; --curr-ink: #075985; --curr-soft: #e0f2fe; }
+.curr-core { --curr: #0284c7; --curr-ink: #075985; --curr-soft: #d6eefd; }
 .curr-mostly { --curr: #16a34a; --curr-ink: #166534; --curr-soft: #e3f6e8; }
-.curr-extension { --curr: #7c3aed; --curr-ink: #5b21b6; --curr-soft: #f0e9fe; }
+.curr-extension { --curr: #aaa0be; --curr-ink: #5d5570; --curr-soft: #f3f2f6; }
 .curr-badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 1px 12px; border-radius: 999px;
   background: var(--curr-soft); color: var(--curr-ink); border: 1px solid var(--curr);
   font-size: .82rem; font-weight: 500; justify-self: start;
 }
-.curr-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.curr-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.curr-hint, .curr-status { color: var(--muted); font-size: .9rem; }
+.curr-filter, .curr-all {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 16px; border-radius: 999px;
+  font: inherit; font-size: .92rem; font-weight: 500; cursor: pointer;
+}
+.curr-filter { background: var(--curr-soft); color: var(--curr-ink); border: 2px solid var(--curr); }
+.curr-filter:hover:not(:disabled) { box-shadow: 0 2px 8px rgba(16, 35, 46, .18); }
+.curr-filter[aria-pressed="true"] { background: var(--curr-ink); border-color: var(--curr-ink); color: #fff; }
+.curr-filter[aria-pressed="true"]::after { content: '✓'; }
+.curr-filter:disabled { opacity: .45; cursor: default; }
+.curr-all { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.curr-all[hidden], .tool[hidden] { display: none; }
 .tool-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
 :is(.tool, .result, .news-item):is(.curr-core, .curr-mostly, .curr-extension) {
   border: 1px solid var(--curr); border-inline-start-width: 8px;
@@ -165,6 +177,9 @@ body.is-home .header-search { display: none; }
 .tool:is(.curr-core, .curr-mostly, .curr-extension) > summary { background: var(--curr-soft); border-radius: 8px; }
 .tool:is(.curr-core, .curr-mostly, .curr-extension)[open] > summary { border-radius: 8px 8px 0 0; }
 .tool:is(.curr-core, .curr-mostly, .curr-extension) .curr-badge { background: #fff; }
+/* ההרחבה עדינה יותר, כדי שהכלים התואמים לתוכנית יבלטו */
+:is(.tool, .result, .news-item).curr-extension { border-inline-start-width: 5px; }
+.curr-badge.curr-extension { font-weight: 400; }
 
 /* תוצאות חיפוש ומצבים ריקים */
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); }

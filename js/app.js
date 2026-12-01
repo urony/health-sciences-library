@@ -128,9 +128,49 @@
     ? h('span', { class: `curr-badge curr-${key}` },
       h('span', { 'aria-hidden': 'true', text: CURRICULUM[key].icon }), CURRICULUM[key].label)
     : null);
-  const currLegend = (tools) => (tools.some((t) => CURRICULUM[t.curriculum])
-    ? h('div', { class: 'curr-legend', 'aria-label': 'מקרא צבעים' }, Object.keys(CURRICULUM).map(currBadge))
-    : null);
+
+  // כרטיסי הכלים של נושא, עם כפתורי סינון (אפשר לבחור כמה יחד; בלי בחירה מוצגים כולם).
+  // הבחירה נשמרת כל עוד נשארים באותו נושא, וגם אחרי רענון נתונים אוטומטי.
+  const filter = { topicId: null, keys: new Set() };
+
+  function toolList(tools, topicId, toolId) {
+    if (filter.topicId !== topicId || toolId) { filter.topicId = topicId; filter.keys.clear(); }
+    const cards = tools.map((t) => toolCard(t, topicId, t.id === toolId));
+    if (!tools.some((t) => CURRICULUM[t.curriculum])) return cards;
+
+    const count = (key) => tools.filter((t) => t.curriculum === key).length;
+    [...filter.keys].forEach((key) => { if (!count(key)) filter.keys.delete(key); });
+    const status = h('span', { class: 'curr-status', role: 'status' });
+    const showAll = h('button', { class: 'curr-all', type: 'button', text: 'הצגת הכול' });
+    const buttons = Object.keys(CURRICULUM).map((key) => {
+      const btn = h('button', { class: `curr-filter curr-${key}`, type: 'button', disabled: !count(key) },
+        h('span', { 'aria-hidden': 'true', text: CURRICULUM[key].icon }), `${CURRICULUM[key].label} (${count(key)})`);
+      btn.dataset.key = key;
+      btn.addEventListener('click', () => {
+        if (!filter.keys.delete(key)) filter.keys.add(key);
+        apply();
+      });
+      return btn;
+    });
+    showAll.addEventListener('click', () => { filter.keys.clear(); apply(); });
+
+    function apply() {
+      const active = filter.keys.size > 0;
+      let shown = 0;
+      tools.forEach((t, i) => {
+        const on = !active || filter.keys.has(t.curriculum);
+        cards[i].hidden = !on;
+        if (on) shown += 1;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(filter.keys.has(b.dataset.key))));
+      showAll.hidden = !active;
+      status.textContent = active ? `מוצגים ${shown} מתוך ${tools.length} כלים` : '';
+    }
+    apply();
+
+    return [h('div', { class: 'curr-legend', role: 'group', 'aria-label': 'סינון לפי התאמה לתוכנית הלימודים' },
+      h('span', { class: 'curr-hint', text: 'סינון:' }), buttons, showAll, status), cards];
+  }
 
   /* ---------- רכיבי תצוגה ---------- */
 
@@ -256,8 +296,7 @@
     if (tools.length) {
       sections.push(h('section', { class: 'block' },
         h('h2', { class: 'section-title', text: 'כלים' }),
-        currLegend(tools),
-        tools.map((t) => toolCard(t, id, t.id === toolId))));
+        toolList(tools, id, toolId)));
     }
     if (!subs.length && !tools.length) {
       sections.push(h('section', { class: 'block' },
