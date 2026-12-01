@@ -116,6 +116,22 @@
     return btn;
   }
 
+  /* ---------- התאמה לתוכנית הלימודים ---------- */
+
+  const CURRICULUM = {
+    core: { label: 'תואם לתוכנית הלימודים', icon: '●' },
+    mostly: { label: 'ברובו לפי תוכנית הלימודים', icon: '◐' },
+    extension: { label: 'הרחבה מעבר לתוכנית', icon: '★' },
+  };
+  const currClass = (tool) => (CURRICULUM[tool.curriculum] ? ` curr-${tool.curriculum}` : '');
+  const currBadge = (key) => (CURRICULUM[key]
+    ? h('span', { class: `curr-badge curr-${key}` },
+      h('span', { 'aria-hidden': 'true', text: CURRICULUM[key].icon }), CURRICULUM[key].label)
+    : null);
+  const currLegend = (tools) => (tools.some((t) => CURRICULUM[t.curriculum])
+    ? h('div', { class: 'curr-legend', 'aria-label': 'מקרא צבעים' }, Object.keys(CURRICULUM).map(currBadge))
+    : null);
+
   /* ---------- רכיבי תצוגה ---------- */
 
   function tile(topic) {
@@ -153,8 +169,9 @@
       .map((id) => state.topicMap.get(id))
       .filter((t) => t && topicVisible(t));
 
-    return h('details', { class: 'tool', id: `tool-${tool.id}`, open },
-      h('summary', {}, h('span', { text: tool.title })),
+    return h('details', { class: 'tool' + currClass(tool), id: `tool-${tool.id}`, open },
+      h('summary', {}, h('span', { class: 'tool-heading' },
+        h('span', { text: tool.title }), currBadge(tool.curriculum))),
       h('div', { class: 'tool-body' },
         h('p', { text: tool.description }),
         tool.developer ? h('p', { class: 'tool-dev' }, h('strong', { text: 'פיתח: ' }), tool.developer) : null,
@@ -239,6 +256,7 @@
     if (tools.length) {
       sections.push(h('section', { class: 'block' },
         h('h2', { class: 'section-title', text: 'כלים' }),
+        currLegend(tools),
         tools.map((t) => toolCard(t, id, t.id === toolId))));
     }
     if (!subs.length && !tools.length) {
@@ -278,7 +296,8 @@
     const cards = results.map((t) => {
       const topic = primaryVisibleTopic(t);
       const main = (t.links || [])[0];
-      return h('article', { class: 'result' },
+      return h('article', { class: 'result' + currClass(t) },
+        currBadge(t.curriculum),
         h('h3', {}, h('a', { href: `#/topic/${encodeURIComponent(topic.id)}/${encodeURIComponent(t.id)}`, text: t.title })),
         h('div', { class: 'path', text: pathOf(topic.id).map((p) => p.title).join(' ← ') }),
         h('p', { text: t.description }),
@@ -362,10 +381,11 @@
     items.forEach((t) => {
       const topic = primaryVisibleTopic(t);
       list.append(h('a', {
-        class: 'news-item', href: `#/topic/${encodeURIComponent(topic.id)}/${encodeURIComponent(t.id)}`,
+        class: 'news-item' + currClass(t), href: `#/topic/${encodeURIComponent(topic.id)}/${encodeURIComponent(t.id)}`,
         onclick: () => newsDialog.close(),
       },
       h('span', { class: 'news-title', text: t.title }),
+      currBadge(t.curriculum),
       h('span', { class: 'news-meta', text: `${pathOf(topic.id).map((p) => p.title).join(' ← ')} · ${formatDate(t.updated)}` }),
       h('span', { class: 'news-desc', text: t.description })));
     });

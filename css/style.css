@@ -148,6 +148,24 @@ body.is-home .header-search { display: none; }
 .btn-ghost:hover { background: #eef2f4; }
 .btn-danger { background: #fff; border-color: #f0b4ae; color: var(--danger); }
 
+/* התאמה לתוכנית הלימודים: צבע + סמל + טקסט, כדי לא להסתמך על צבע בלבד */
+.curr-core { --curr: #0284c7; --curr-ink: #075985; --curr-soft: #e0f2fe; }
+.curr-mostly { --curr: #16a34a; --curr-ink: #166534; --curr-soft: #e3f6e8; }
+.curr-extension { --curr: #7c3aed; --curr-ink: #5b21b6; --curr-soft: #f0e9fe; }
+.curr-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 1px 12px; border-radius: 999px;
+  background: var(--curr-soft); color: var(--curr-ink); border: 1px solid var(--curr);
+  font-size: .82rem; font-weight: 500; justify-self: start;
+}
+.curr-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tool-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+:is(.tool, .result, .news-item):is(.curr-core, .curr-mostly, .curr-extension) {
+  border: 1px solid var(--curr); border-inline-start-width: 8px;
+}
+.tool:is(.curr-core, .curr-mostly, .curr-extension) > summary { background: var(--curr-soft); border-radius: 8px; }
+.tool:is(.curr-core, .curr-mostly, .curr-extension)[open] > summary { border-radius: 8px 8px 0 0; }
+.tool:is(.curr-core, .curr-mostly, .curr-extension) .curr-badge { background: #fff; }
+
 /* תוצאות חיפוש ומצבים ריקים */
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
 .result h3 { margin: 0 0 4px; font-size: 1.15rem; }

@@ -107,6 +107,7 @@
     }));
     const tools = S.data.tools.map((x) => ({
       id: x.id, title: t(x.title), description: t(x.description), developer: t(x.developer) || '', updated: x.updated || '',
+      curriculum: x.curriculum || '',
       hidden: !!x.hidden, topicIds: x.topicIds || [],
       links: (x.links || []).filter((l) => (l.url || '').trim()).map((l) => ({ label: t(l.label) || 'פתיחת הכלי', url: t(l.url) })),
       documents: (x.documents || []).filter((d) => (d.url || '').trim())
@@ -333,7 +334,8 @@
         const row = h('div', { class: 'tool-row' },
           h('span', { class: 'grip', 'aria-hidden': 'true', text: '⋮⋮' }),
           h('button', { class: 'tool-name', type: 'button', onclick: () => { S.selTool = t.id; S.notice = null; render(); } },
-            t.title || '(ללא שם)', t.hidden ? h('span', { class: 'tag', text: ' · מוסתר' }) : null),
+            t.title || '(ללא שם)', t.hidden ? h('span', { class: 'tag', text: ' · מוסתר' }) : null,
+            ' ', h('span', { class: t.curriculum ? `curr-badge curr-${t.curriculum}` : 'tag', text: (CURRICULUM_OPTIONS.find(([v]) => v === (t.curriculum || '')) || [])[1] })),
           h('button', { class: 'mini', type: 'button', 'aria-label': 'הזזה למעלה', disabled: i === 0 || null, onclick: () => moveTool(topic.id, i, i - 1), text: '▲' }),
           h('button', { class: 'mini', type: 'button', 'aria-label': 'הזזה למטה', disabled: i === tools.length - 1 || null, onclick: () => moveTool(topic.id, i, i + 1), text: '▼' }));
         sortable(row, `tool:${topic.id}`, i, (from, to) => moveTool(topic.id, from, to));
@@ -416,6 +418,24 @@
     return { wrap, draw };
   }
 
+  const CURRICULUM_OPTIONS = [
+    ['core', 'תואם לתוכנית הלימודים'],
+    ['mostly', 'ברובו לפי תוכנית הלימודים'],
+    ['extension', 'הרחבה מעבר לתוכנית'],
+    ['', 'ללא סימון'],
+  ];
+
+  function curriculumPicker(tool) {
+    return h('div', { class: 'fieldset' },
+      h('div', { class: 'legend', text: 'התאמה לתוכנית הלימודים' }),
+      CURRICULUM_OPTIONS.map(([value, label]) => {
+        const radio = h('input', { type: 'radio', name: 'curriculum', checked: (tool.curriculum || '') === value });
+        radio.addEventListener('change', () => { tool.curriculum = value; markDirty(); });
+        return h('label', { class: 'chk' }, radio,
+          h('span', { class: value ? `curr-badge curr-${value}` : '', text: label }));
+      }));
+  }
+
   function renderToolEditor(tool) {
     const links = linkRows(tool.links);
     const docs = linkRows(tool.documents, true);
@@ -445,6 +465,7 @@
       field('שם הכלי', textInput(tool, 'title')),
       field('תיאור קצר', textArea(tool, 'description'), 'משפט עד שלושה.'),
       field('פיתח (לא חובה)', textInput(tool, 'developer', { placeholder: 'למשל: ד״ר לוי, בית ספר אורט' }), 'טקסט חופשי. אפשר להשאיר ריק, ואז לא יוצג באתר.'),
+      curriculumPicker(tool),
       field('תאריך עדכון', textInput(tool, 'updated', { type: 'date' })),
       checkbox(tool, 'hidden', 'הסתר את הכלי מהספרייה'),
       h('div', { class: 'fieldset' },
@@ -463,8 +484,9 @@
         h('button', { class: 'btn btn-danger', type: 'button', onclick: () => deleteTool(tool), text: 'מחיקת כלי' })));
 
     // כל עריכה של כלי מעדכנת את תאריך העדכון להיום (מזין את חלונית "מה חדש?"). אפשר לשנות ידנית אחר כך.
+    // סימון ההתאמה לתוכנית אינו עדכון תוכן, ולכן אינו מקפיץ את הכלי ל"מה חדש?".
     const bump = (e) => {
-      if (e.target.type === 'date') return;
+      if (e.target.type === 'date' || e.target.name === 'curriculum') return;
       tool.updated = today();
       const dateInput = editor.querySelector('input[type=date]');
       if (dateInput) dateInput.value = tool.updated;
