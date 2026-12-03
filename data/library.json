@@ -26,8 +26,9 @@
       "image": "assets/topics/cardiology.jpg",
       "description": "הלב וכלי הדם: פיזיולוגיה, אבחון וטיפול.",
       "toolOrder": [
-        "tool-b68mg2",
+        "tool-lfcjd8",
         "tool-t7voj9",
+        "tool-b68mg2",
         "tool-ildvn8",
         "tool-g10siw",
         "tool-2n0vnw",
@@ -1075,6 +1076,29 @@
         {
           "label": "פתיחת הכלי",
           "url": "https://heart-complete-quest.lovable.app/"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-lfcjd8",
+      "title": "סיומלציה קלינית קרדיאלית - 5 מטופלים עם מחלות שונות",
+      "description": "הכלי הזה הוא סימולציה קלינית קרדיאלית, חמישה מטופלים, כל אחד עם מחלה אחרת. התלמידים עוברים עם כל מטופל כמה שלבים: אנמנזה - שבה המטופל מדבר ושומעים אותו מדבר ומציג את המחלה ;  תוצאות בדיקה גופנית ;  תוצאות בדיקת דם והדמיה. מדובר בתוצאות כוללות ולא רק מה שרלוונטי למחלה הספציפית. לבסוף התלמיד צריך לתאר מה ההבחנה, מה הטיפול ועל סמך מה הוא זיהה. את מה שהוא כותב הוא יכול גם לשלוח בסוף בוואטסאפ למורה, או להדפיס ולהביא למורה דף.",
+      "developer": "אורי העליון",
+      "updated": "2026-12-03",
+      "curriculum": "core",
+      "hidden": false,
+      "topicIds": [
+        "cardiology"
+      ],
+      "links": [
+        {
+          "label": "הסימולציה לתלמידים",
+          "url": "https://urony.github.io/cardiokgy_talking_simulatuion/"
+        },
+        {
+          "label": "מסמך פתרון למורים",
+          "url": "https://sites.google.com/view/cardiolgy-teacher?usp=sharing"
         }
       ],
       "documents": []
