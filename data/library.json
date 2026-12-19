@@ -90,7 +90,8 @@
         "tool-aja0k6",
         "tool-kzaxuv",
         "tool-h1gktu",
-        "tool-v2npmk"
+        "tool-v2npmk",
+        "tool-8hyaai"
       ]
     },
     {
@@ -1142,6 +1143,25 @@
         {
           "label": "האתר המלא לתלמידים",
           "url": "https://urony.github.io/Endocrinology_all/s/index.html"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-8hyaai",
+      "title": "סיכום מקוצר אינטראקטיבי עם תרגול",
+      "description": "סיכום לאנטומיה,פיזיולוגיה ,קליניקה  למערכת נפרולוגיה בצורה אטראקטיבית .\nבנוסף לתרגילים .",
+      "developer": "ג'מילה אלשאפי",
+      "updated": "2026-12-19",
+      "curriculum": "mostly",
+      "hidden": false,
+      "topicIds": [
+        "nephrology"
+      ],
+      "links": [
+        {
+          "label": "פתיחת הכלי",
+          "url": "https://share.gemini.google/I3gU87uxrEBL"
         }
       ],
       "documents": []
