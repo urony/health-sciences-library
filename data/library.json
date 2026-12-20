@@ -14,7 +14,8 @@
         "tool-0nrz0i",
         "tool-pf77v6",
         "tool-bno7al",
-        "tool-13fj88"
+        "tool-13fj88",
+        "tool-z4ea4x"
       ]
     },
     {
@@ -1162,6 +1163,25 @@
         {
           "label": "פתיחת הכלי",
           "url": "https://share.gemini.google/I3gU87uxrEBL"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-z4ea4x",
+      "title": "חדר מיון - לפי נושא",
+      "description": "התלמיד הוא סטאז׳ר בבית חולים תלת-ממדי, פוגש מטופלים ועוזר להם בעזרת מה שלמד. כל משמרת במשחק היא נושא אחר מתוכנית הלימודים, כמו הלב, הכליות או ההורמונים, והמורה בוחר את המשמרת שמתאימה למה שלומדים בכיתה. \nמשמרת אחת נמשכת שיעור אחד, ובסופה התלמיד מקבל ציון וקוד שהוא מראה למורה.",
+      "developer": "טל בר",
+      "updated": "2026-12-20",
+      "curriculum": "",
+      "hidden": false,
+      "topicIds": [
+        "general"
+      ],
+      "links": [
+        {
+          "label": "פתיחת הכלי",
+          "url": "https://claude.ai/artifact/N8PvexdH8YcPMrHuB5h8nN?lesson=1"
         }
       ],
       "documents": []
