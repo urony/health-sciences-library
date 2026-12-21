@@ -15,7 +15,8 @@
         "tool-pf77v6",
         "tool-bno7al",
         "tool-13fj88",
-        "tool-z4ea4x"
+        "tool-z4ea4x",
+        "tool-pdtdd6"
       ]
     },
     {
@@ -1182,6 +1183,29 @@
         {
           "label": "פתיחת הכלי",
           "url": "https://claude.ai/artifact/N8PvexdH8YcPMrHuB5h8nN?lesson=1"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "tool-pdtdd6",
+      "title": "תקיית מצגות  ב- HTML ללימוד ה- 70%",
+      "description": "כאן תמצאו את כל המצגות. איתם אני מלמד מדעי בריאות במבנה של HTML עם מעט הפעלות ומעט אנימציות להמחשה. \nאת המצגות צריך להוריד למחשב האישי שלכם, ושם תוכלו גם לערוך, לשנות ולראות את תצוגת המגיש, ששם עוד הערות למרצה והרחבות. \nכמו כן, מצורף לינק למסמך שבו אפשר לשלוח. נגזרות של המצגות האלו שהותאמו לתלמידים.",
+      "developer": "אורי העליון",
+      "updated": "2026-12-21",
+      "curriculum": "core",
+      "hidden": false,
+      "topicIds": [
+        "general"
+      ],
+      "links": [
+        {
+          "label": "תקיית המצגות",
+          "url": "https://drive.google.com/drive/folders/1ewDMCK426i1RKVYztd6IKWk89QYOKqB2?usp=sharing"
+        },
+        {
+          "label": "לינקים לשליחה לתלמידים",
+          "url": "https://docs.google.com/document/d/1hnWj7XMagk-dI4I39Ul9KVLjDDj9gbifWP6nt1z6HAs/edit?usp=sharing"
         }
       ],
       "documents": []
